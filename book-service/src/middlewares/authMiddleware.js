@@ -21,7 +21,7 @@ exports.verifyAdmin = (request, response, next) => {
     // console.log("decodedToken: ", decodedToken);
 
     // if role is admin then access the routes else access denied
-    if (decodedToken.role === "user") next();
+    if (decodedToken.role === "admin") next();
     else
       response.send(
         errorResponse(`UnAuthorized: You are not allowed to access this route!`)
