@@ -14,3 +14,44 @@ exports.getAllBooks = async (request, response) => {
     return response.status(500).send(errorResponse(error));
   }
 };
+
+exports.addNewBook = async (request, response) => {
+  try {
+    const message = await bookService.addNewBook(request.body);
+
+    if (message.affectedRows === 0) throw `something went wrong`;
+
+    return response.send(successResponse(`Book added successfully.`));
+  } catch (error) {
+    return response.send(errorResponse(error));
+  }
+};
+
+exports.updateBook = async (request, response) => {
+  try {
+    const { bookId } = request.params;
+
+    const message = await bookService.updateBookById(request.body, bookId);
+
+    if (message.affectedRows === 0) throw `Book not found with Id: ${bookId}`;
+
+    return response.send(successResponse(`Book updated successfully.`));
+  } catch (error) {
+    return response.send(errorResponse(error));
+  }
+};
+
+exports.deleteBook = async (request, response) => {
+  try {
+    const { bookId } = request.params;
+
+    const message = await bookService.deleteBookById(bookId);
+
+    if (message.affectedRows === 0) throw `Book not found with Id: ${bookId}`;
+
+    return response.send(successResponse(`Book deleted successfully.`));
+  } catch (error) {
+    console.log("error: ", error);
+    return response.send(errorResponse(error));
+  }
+};
