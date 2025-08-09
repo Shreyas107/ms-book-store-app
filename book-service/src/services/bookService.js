@@ -1,5 +1,4 @@
-const { BOOK_TABLE } = require("../config/config");
-const { POOL } = require("../config/index");
+const { BOOK_TABLE, POOL } = require("../config");
 
 exports.getAllBooks = async () => {
   try {
