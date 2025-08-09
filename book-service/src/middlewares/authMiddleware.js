@@ -10,7 +10,7 @@ const decodeToken = (token) => {
 exports.verifyAdmin = (request, response, next) => {
   try {
     const authHeader = request?.headers?.authorization;
-    console.log("authHeader: ", authHeader);
+    // console.log("authHeader: ", authHeader);
 
     if (!authHeader) throw `Missing Token!`;
 
