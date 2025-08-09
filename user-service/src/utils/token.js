@@ -16,3 +16,10 @@ exports.createToken = (user) => {
 exports.verifyToken = (token) => {
   return jwt.verify(token, SECRET_KET);
 };
+
+exports.extractTokenFromHeader = (request) => {
+  const authHeader = request.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) return null;
+
+  return authHeader.split(" ")[1];
+};

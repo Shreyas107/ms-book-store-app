@@ -40,13 +40,3 @@ exports.loginUser = async (request, response) => {
     response.status(500).send(errorResponse(error.message || error));
   }
 };
-
-exports.getAllBooks = async (request, response) => {
-  try {
-    const allBooks = await userService.getAllBooks();
-
-    return response.send(allBooks);
-  } catch (error) {
-    return response.send(errorResponse(error));
-  }
-};

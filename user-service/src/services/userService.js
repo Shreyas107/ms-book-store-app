@@ -1,5 +1,4 @@
-const { POOL, USER_TABLE } = require("../config");
-const { BOOK_URL } = require("../config/config");
+const { POOL, USER_TABLE, BOOK_SERVICE_URL } = require("../config");
 const { hashPassword, comparePassword } = require("../utils/hash");
 const { createToken } = require("../utils/token");
 const axios = require("axios");
@@ -70,16 +69,5 @@ exports.loginUserService = async ({ email, password }) => {
     return token;
   } catch (error) {
     throw error;
-  }
-};
-
-exports.getAllBooks = async () => {
-  try {
-    const response = await axios.get(`${BOOK_URL}/book/all`);
-
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching books:", error);
-    throw new Error("Could not fetch books");
   }
 };

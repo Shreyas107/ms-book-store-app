@@ -8,6 +8,7 @@ const {
   CATEGORY_TABLE,
   BOOK_CATEGORY_TABLE,
   BOOK_CATEGORY_VIEW,
+  SECRET_KEY,
 } = require("./config");
 const pool = require("./db");
 
@@ -20,6 +21,7 @@ module.exports = {
   POOL: pool,
   BOOK_TABLE,
   CATEGORY_TABLE,
+  SECRET_KEY,
   BOOK_CATEGORY_TABLE,
   BOOK_CATEGORY_VIEW,
 };

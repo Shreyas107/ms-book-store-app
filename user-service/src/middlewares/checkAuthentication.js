@@ -1,5 +1,5 @@
 const { errorResponse } = require("../utils/apiResponse");
-const { verifyToken, showToken } = require("../utils/token");
+const { verifyToken } = require("../utils/token");
 
 exports.checkAuthentication = (request, response, next) => {
   // skipping urls
@@ -17,10 +17,9 @@ exports.checkAuthentication = (request, response, next) => {
     // splitting bearer and token using split()
     const token = authHeader.split(" ")[1];
 
-    console.log("TEST: decode token: ", showToken(token));
-
     // decoding the token
     const decodedToken = verifyToken(token);
+    // console.log("decodedToken: ", decodedToken);
 
     // attaching user object into request object
     request.user = decodedToken;

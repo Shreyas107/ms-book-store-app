@@ -5,6 +5,7 @@ const {
   DATABASE,
   PASSWORD,
   USER_TABLE,
+  BOOK_SERVICE_URL,
 } = require("./config");
 const pool = require("./db");
 
@@ -16,4 +17,5 @@ module.exports = {
   PASSWORD,
   POOL: pool,
   USER_TABLE,
+  BOOK_SERVICE_URL,
 };
