@@ -5,6 +5,7 @@ const helmet = require("helmet");
 
 const userRoutes = require("./routes/userRoutes");
 const bookProxyRoutes = require("./routes/bookProxyRoutes");
+const categoryProxyRoutes = require("./routes/categoryProxyRoutes");
 const { checkAuthentication } = require("./middlewares/checkAuthentication");
 
 const app = express();
@@ -18,5 +19,6 @@ app.use(checkAuthentication);
 
 app.use("/user", userRoutes);
 app.use("/book", bookProxyRoutes);
+app.use("/category", categoryProxyRoutes);
 
 module.exports = app;
