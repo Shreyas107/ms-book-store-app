@@ -33,3 +33,13 @@ CREATE TABLE book_categories (
   FOREIGN KEY (book_id) REFERENCES books(book_id),
   FOREIGN KEY (category_id) REFERENCES categories(category_id)
 );
+
+-- VIEWS
+CREATE VIEW book_with_categories AS
+SELECT 
+  b.book_id, b.title, b.author, b.description AS book_description,
+  b.price, b.stock, b.release_year, b.cover_image_url,
+  c.category_id, c.name AS category_name, c.description AS category_description
+FROM book_categories j
+INNER JOIN books b ON j.book_id = b.book_id
+INNER JOIN categories c ON j.category_id = c.category_id;

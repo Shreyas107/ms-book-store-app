@@ -4,6 +4,7 @@ const morgan = require("morgan");
 const helmet = require("helmet");
 const bookRoutes = require("./routes/bookRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
+const bookCategoryRoutes = require("./routes/bookCategoryRoutes");
 
 const app = express();
 
@@ -18,5 +19,8 @@ app.use("/book", bookRoutes);
 
 // category routes
 app.use("/category", categoryRoutes);
+
+// book with category routes
+app.use("/book-category", bookCategoryRoutes);
 
 module.exports = app;
