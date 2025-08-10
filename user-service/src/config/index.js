@@ -7,6 +7,7 @@ const {
   USER_TABLE,
   BOOK_SERVICE_URL,
   CATEGORY_SERVICE_URL,
+  BOOK_CATEGORY_SERVICE_URL,
 } = require("./config");
 const pool = require("./db");
 
@@ -20,4 +21,5 @@ module.exports = {
   USER_TABLE,
   BOOK_SERVICE_URL,
   CATEGORY_SERVICE_URL,
+  BOOK_CATEGORY_SERVICE_URL,
 };

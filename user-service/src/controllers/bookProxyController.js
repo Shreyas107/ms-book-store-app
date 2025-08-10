@@ -54,3 +54,53 @@ exports.deleteBookById = async (request, response) => {
     return response.send(errorResponse(error));
   }
 };
+
+exports.fetchAllBooksOfaCategory = async (request, response) => {
+  try {
+    const { categoryName } = request.query;
+    const books = await bookProxyService.fetchAllBooksOfACategory(categoryName);
+    return response.send(books);
+  } catch (error) {
+    // console.log("error: ", error);
+    return response.send(errorResponse(error));
+  }
+};
+
+exports.addBookIntoCategory = async (request, response) => {
+  try {
+    const token = extractTokenFromHeader(request);
+    const message = await bookProxyService.addBookIntoCategory(
+      request.body,
+      token
+    );
+    return response.send(message);
+  } catch (error) {
+    return response.send(errorResponse(error));
+  }
+};
+
+exports.updateBookCategory = async (request, response) => {
+  try {
+    const token = extractTokenFromHeader(request);
+    const message = await bookProxyService.updateBookCategory(
+      request.body,
+      token
+    );
+    return response.send(message);
+  } catch (error) {
+    return response.send(errorResponse(error));
+  }
+};
+
+exports.removeBookFromCategory = async (request, response) => {
+  try {
+    const token = extractTokenFromHeader(request);
+    const message = await bookProxyService.removeBookFromCategory(
+      request.body,
+      token
+    );
+    return response.send(message);
+  } catch (error) {
+    return response.send(errorResponse(error));
+  }
+};

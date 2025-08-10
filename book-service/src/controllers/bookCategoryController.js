@@ -4,6 +4,7 @@ const { successResponse, errorResponse } = require("../utils/apiResponse");
 exports.getAllBooksWithCategory = async (request, response) => {
   try {
     const { categoryName } = request.query;
+    console.log("request: ", request.params);
     const books = await bookCategoryService.getAllBooksWithCategory(
       categoryName
     );

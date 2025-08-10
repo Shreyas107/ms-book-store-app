@@ -1,17 +1,8 @@
-const axios = require("axios");
-const { BOOK_SERVICE_URL } = require("../config");
 const { callBookService } = require("../shared/bookServiceClient");
-
-exports.getAllBooks2 = async () => {
-  try {
-    const response = await axios.get(`${BOOK_SERVICE_URL}/book/all`);
-
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching books:", error);
-    throw error;
-  }
-};
+const {
+  callBookCategoryService,
+  callBookCategoryParamsService,
+} = require("../shared/bookCategoryServiceClient");
 
 exports.getAllBooks = async () => {
   try {
@@ -68,6 +59,64 @@ exports.deleteBookById = async (bookId, token) => {
     return response.data;
   } catch (error) {
     console.log("error: ", error);
+    throw error;
+  }
+};
+
+exports.fetchAllBooksOfACategory = async (categoryName) => {
+  try {
+    console.log("UESR: categoryName: ", categoryName);
+    const response = await callBookCategoryParamsService(
+      `/all`,
+      `GET`,
+      categoryName ? { categoryName } : {}
+    );
+
+    return response.data;
+  } catch (error) {
+    console.log("error: ", error);
+    throw error;
+  }
+};
+
+exports.addBookIntoCategory = async (data, token) => {
+  try {
+    const response = await callBookCategoryService(
+      `/assign`,
+      `POST`,
+      data,
+      token
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+exports.updateBookCategory = async (data, token) => {
+  try {
+    const response = await callBookCategoryService(
+      `/update`,
+      `PUT`,
+      data,
+      token
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+exports.removeBookFromCategory = async (data, token) => {
+  try {
+    const response = await callBookCategoryService(
+      `/remove`,
+      `DELETE`,
+      data,
+      token
+    );
+    return response.data;
+  } catch (error) {
     throw error;
   }
 };
